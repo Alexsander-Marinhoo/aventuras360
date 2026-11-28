@@ -25,8 +25,8 @@ export function Footer() {
       </svg>
 
       <div className="mx-auto max-w-6xl px-5 pt-14 pb-10 sm:px-8 sm:pt-16">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex items-start gap-5">
+        <div className="flex flex-col items-center gap-8 text-center lg:flex-row lg:items-center lg:justify-between lg:text-left">
+          <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:gap-5">
             <Send size={44} strokeWidth={1.1} className="shrink-0 -rotate-12 text-ochre" />
             <div>
               <h2 className="text-3xl leading-[1.12] font-bold tracking-tight text-white sm:text-4xl lg:text-[2.85rem]">
@@ -38,12 +38,12 @@ export function Footer() {
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 lg:justify-end">
             <a
               href={generalLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn bg-ochre px-8 py-4 text-base text-forest-dark hover:-translate-y-0.5 hover:bg-ochre-light"
+              className="btn bg-ochre px-7 py-4 text-base text-forest-dark hover:-translate-y-0.5 hover:bg-ochre-light sm:px-8"
               style={{ boxShadow: '0 14px 30px -14px rgba(200, 146, 50, 0.8)' }}
             >
               <WhatsAppIcon size={20} /> Chamar no WhatsApp <span className="arrow" aria-hidden="true">→</span>
@@ -53,9 +53,9 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="grid size-11 place-items-center rounded-full border border-white/20 transition hover:border-ochre hover:bg-ochre hover:text-forest-dark"
+              className="grid size-12 place-items-center rounded-full border border-white/20 transition hover:border-ochre hover:bg-ochre hover:text-forest-dark"
             >
-              <InstagramIcon size={19} />
+              <InstagramIcon size={20} />
             </a>
           </div>
         </div>
