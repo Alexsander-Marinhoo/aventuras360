@@ -36,7 +36,7 @@ export function Tours({ onDetails }: { onDetails: (t: Tour) => void }) {
         <div
           role="group"
           aria-label="Filtrar passeios por categoria"
-          className="no-scrollbar -mx-5 mt-8 flex gap-2.5 overflow-x-auto px-5 py-4 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-4"
+          className="mt-8 flex flex-wrap justify-center gap-2 py-2 sm:gap-2.5 sm:py-4"
         >
           {categories.map((c) => {
             const active = filter === c.id;
@@ -47,14 +47,14 @@ export function Tours({ onDetails }: { onDetails: (t: Tour) => void }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(c.id)}
-                className={`shrink-0 rounded-full border px-5 py-2.5 text-sm font-semibold transition-all duration-300 ${
+                className={`rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-300 sm:px-5 sm:py-2.5 sm:text-sm ${
                   active
                     ? 'border-forest bg-forest text-white shadow-[0_10px_24px_-10px_rgba(30,48,28,0.65)]'
                     : 'border-forest/15 bg-mist text-forest-dark hover:border-forest/40 hover:bg-forest/5'
                 }`}
               >
                 {c.label}
-                <span className={`ml-2 text-xs ${active ? 'text-white/75' : 'text-muted'}`}>{count}</span>
+                <span className={`ml-1.5 text-[11px] sm:ml-2 sm:text-xs ${active ? 'text-white/75' : 'text-muted'}`}>{count}</span>
               </button>
             );
           })}
