@@ -26,19 +26,19 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-8 sm:pt-4">
       <nav
         aria-label="Navegação principal"
-        className={`mx-auto flex max-w-[1480px] items-center justify-between gap-6 rounded-full border border-forest/15 py-3 pr-3.5 pl-6 backdrop-blur-md transition-all duration-500 sm:pl-9 ${
+        className={`mx-auto flex max-w-[1480px] items-center justify-between gap-6 rounded-full border border-forest/15 py-2.5 pr-4 pl-7 backdrop-blur-md transition-all duration-500 sm:py-3 sm:pl-10 ${
           scrolled || open
             ? 'bg-white shadow-[0_14px_42px_-14px_rgba(30,48,28,0.38)]'
             : 'bg-white/96 shadow-[0_10px_34px_-14px_rgba(30,48,28,0.32)]'
         }`}
       >
-        <a href="#inicio" className="shrink-0 -my-3.5" aria-label="Aventuras360° — página inicial">
+        <a href="#inicio" className="shrink-0 py-0.5" aria-label="Aventuras360° — página inicial">
           <img
             src="/logo.svg"
             alt="Aventuras360°"
             width={1881}
             height={1232}
-            className="h-20 w-auto transition-transform duration-300 hover:scale-[1.03] sm:h-24 lg:h-[104px]"
+            className="h-16 w-auto transition-transform duration-300 hover:scale-[1.03] sm:h-20 lg:h-[86px]"
           />
         </a>
 

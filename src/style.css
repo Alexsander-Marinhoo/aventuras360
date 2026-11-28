@@ -1,7 +1,6 @@
-/* @import "@fontsource-variable/plus-jakarta-sans"; */
+@import "@fontsource-variable/plus-jakarta-sans";
 @import "@fontsource-variable/plus-jakarta-sans/wght-italic.css";
 @import "tailwindcss";
-@import "./styles/masks.css";
 
 @theme {
   --font-sans: "Plus Jakarta Sans", "Plus Jakarta Sans Variable", system-ui, -apple-system,
@@ -124,11 +123,6 @@
   .mask-blob-a {
     -webkit-mask: url("/masks/blob-a.svg") center / 100% 100% no-repeat;
     mask: url("/masks/blob-a.svg") center / 100% 100% no-repeat;
-  }
-
-  .mask-blob-b {
-    -webkit-mask: url("/masks/blob-b.svg") center / 100% 100% no-repeat;
-    mask: url("/masks/blob-b.svg") center / 100% 100% no-repeat;
   }
 
   .marquee-fade {
