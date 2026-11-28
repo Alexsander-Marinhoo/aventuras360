@@ -5,6 +5,8 @@ const callbacks = new WeakMap<Element, () => void>();
 
 function observe(el: Element, cb: () => void) {
   if (!observer) {
+    // No mobile (< 768px), dispara assim que o elemento encosta na borda inferior da tela (+32px)
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
     observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -14,7 +16,9 @@ function observe(el: Element, cb: () => void) {
           callbacks.delete(entry.target);
         }
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+      isMobile
+        ? { rootMargin: '0px 0px 32px 0px', threshold: 0.01 }
+        : { rootMargin: '0px 0px -6% 0px', threshold: 0.08 },
     );
   }
   callbacks.set(el, cb);
