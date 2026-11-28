@@ -85,8 +85,8 @@ export function Gallery() {
       </div>
 
       {/* Carrossel infinito contínuo (direita -> esquerda) sem efeito de hover */}
-      <div className="marquee-fade relative mt-12">
-        <div className="marquee-track py-6">
+      <div className="marquee-fade relative mt-10 -mb-4">
+        <div className="marquee-track pt-4 pb-14 sm:pt-6 sm:pb-16">
           {[0, 1].map((half) => (
             <ul key={half} aria-hidden={half === 1} className="flex shrink-0 items-start">
               {items.map((item, i) => (
