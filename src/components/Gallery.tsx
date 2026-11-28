@@ -62,13 +62,13 @@ export function Gallery() {
               {cycle.map((p, i) => (
                 <li
                   key={`${half}-${i}-${p.name}`}
-                  className={`mr-6 w-60 shrink-0 sm:mr-8 sm:w-68 lg:w-72 ${i % 2 === 1 ? 'mt-9 sm:mt-12' : ''}`}
+                  className={`mr-4 w-40 shrink-0 sm:mr-8 sm:w-64 lg:w-72 ${i % 2 === 1 ? 'mt-6 sm:mt-12' : ''}`}
                 >
-                  <div className="overflow-hidden rounded-3xl shadow-[0_22px_48px_-24px_rgba(30,48,28,0.55)] ring-1 ring-forest/10">
+                  <div className="overflow-hidden rounded-2xl shadow-[0_22px_48px_-24px_rgba(30,48,28,0.55)] ring-1 ring-forest/10 sm:rounded-3xl">
                     <SmartImage
                       name={p.name}
                       alt={half === 0 && i < photos.length ? p.alt : ''}
-                      sizes="(min-width: 1024px) 288px, (min-width: 640px) 272px, 240px"
+                      sizes="(min-width: 1024px) 288px, (min-width: 640px) 256px, 160px"
                       className="aspect-[9/16] w-full object-cover"
                     />
                   </div>
