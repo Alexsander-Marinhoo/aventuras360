@@ -1,26 +1,56 @@
+import { useEffect, useRef, useState } from 'react';
 import { INSTAGRAM_URL } from '../lib/contact';
 import type { ImageName } from '../lib/images';
 import { SmartImage } from './SmartImage';
 import { Reveal } from './Reveal';
 
-// Para adicionar novas fotos do Instagram no futuro:
-// 1. Coloque as imagens em assets-src/photos/ e rode `npm run assets`
-// 2. Adicione o nome do arquivo na lista abaixo.
-const photos: { name: ImageName; alt: string }[] = [
-  { name: 'galeria-trilha', alt: 'Trilheiros caminhando pela mata atlântica' },
-  { name: 'galeria-cachoeira', alt: 'Amigos se divertindo no poço de uma cachoeira' },
-  { name: 'galeria-rapel', alt: 'Rapel ao lado de uma cachoeira' },
-  { name: 'galeria-lancha', alt: 'Passeio de lancha entre os cânions' },
-  { name: 'galeria-grupo', alt: 'Grupo de viajantes em frente a uma grande cachoeira' },
+type SliderItem =
+  | { kind: 'image'; name: ImageName; alt: string }
+  | { kind: 'video'; src: string; label: string };
+
+// 10 itens reais do Instagram (7 fotos otimizadas em WebP + 3 vídeos verticais intercalados)
+// Como 10 é um número par, o ritmo "sobe e desce" alterna perfeitamente na emenda do loop.
+const items: SliderItem[] = [
+  { kind: 'image', name: 'slider-1', alt: 'Aventura e ecoturismo com a Aventuras360°' },
+  { kind: 'image', name: 'slider-2', alt: 'Passeio na natureza com a Aventuras360°' },
+  { kind: 'video', src: '/imagensslider/video-1.mp4', label: 'Vídeo de expedição da Aventuras360°' },
+  { kind: 'image', name: 'slider-3', alt: 'Grupo em trilha com a Aventuras360°' },
+  { kind: 'image', name: 'slider-4', alt: 'Momentos inesquecíveis na natureza' },
+  { kind: 'video', src: '/imagensslider/video-2.mp4', label: 'Vídeo de aventura da Aventuras360°' },
+  { kind: 'image', name: 'slider-5', alt: 'Viajantes aproveitando o passeio' },
+  { kind: 'image', name: 'slider-6', alt: 'Paisagem e aventura com a Aventuras360°' },
+  { kind: 'video', src: '/imagensslider/video-3.mp4', label: 'Vídeo de passeio da Aventuras360°' },
+  { kind: 'image', name: 'slider-7', alt: 'Registro de viagem com a Aventuras360°' },
 ];
 
-// Duplicamos as 5 fotos para formar um ciclo par (10 itens) em cada metade da faixa:
-// assim o efeito "sobe e desce" (alternado) nunca repete dois cards na mesma altura na emenda do loop.
-const cycle = [...photos, ...photos];
-
 export function Gallery() {
+  const sectionRef = useRef<HTMLElement>(null);
+  // Carrega os vídeos apenas quando o usuário se aproxima da galeria (zero impacto no carregamento inicial)
+  const [loadVideos, setLoadVideos] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setLoadVideos(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '500px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <section id="galeria" className="overflow-hidden bg-white pt-8 pb-24 sm:pb-32" aria-labelledby="galeria-titulo">
+    <section
+      ref={sectionRef}
+      id="galeria"
+      className="overflow-hidden bg-white pt-8 pb-24 sm:pb-32"
+      aria-labelledby="galeria-titulo"
+    >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="kicker">Nossa galeria</p>
@@ -59,18 +89,31 @@ export function Gallery() {
         <div className="marquee-track py-6">
           {[0, 1].map((half) => (
             <ul key={half} aria-hidden={half === 1} className="flex shrink-0 items-start">
-              {cycle.map((p, i) => (
+              {items.map((item, i) => (
                 <li
-                  key={`${half}-${i}-${p.name}`}
+                  key={`${half}-${i}`}
                   className={`mr-4 w-40 shrink-0 sm:mr-8 sm:w-64 lg:w-72 ${i % 2 === 1 ? 'mt-6 sm:mt-12' : ''}`}
                 >
-                  <div className="overflow-hidden rounded-2xl shadow-[0_22px_48px_-24px_rgba(30,48,28,0.55)] ring-1 ring-forest/10 sm:rounded-3xl">
-                    <SmartImage
-                      name={p.name}
-                      alt={half === 0 && i < photos.length ? p.alt : ''}
-                      sizes="(min-width: 1024px) 288px, (min-width: 640px) 256px, 160px"
-                      className="aspect-[9/16] w-full object-cover"
-                    />
+                  <div className="overflow-hidden rounded-2xl bg-forest-dark/10 shadow-[0_22px_48px_-24px_rgba(30,48,28,0.55)] ring-1 ring-forest/10 sm:rounded-3xl">
+                    {item.kind === 'image' ? (
+                      <SmartImage
+                        name={item.name}
+                        alt={half === 0 ? item.alt : ''}
+                        sizes="(min-width: 1024px) 288px, (min-width: 640px) 256px, 160px"
+                        className="aspect-[9/16] w-full object-cover"
+                      />
+                    ) : (
+                      <video
+                        src={loadVideos ? item.src : undefined}
+                        aria-label={half === 0 ? item.label : undefined}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="metadata"
+                        className="aspect-[9/16] w-full object-cover"
+                      />
+                    )}
                   </div>
                 </li>
               ))}

@@ -9,8 +9,10 @@ const groups = [
   { dir: 'assets-src/posts', out: 'public/imagenspost', url: '/imagenspost', widths: [400, 720, 1080], quality: 80, filter: (f) => !f.startsWith('extra-') },
   // Fotos limpas do Hero (paisagem larga em alta definição 2.5K)
   { dir: 'assets-src/photos', out: 'public/images', url: '/images', widths: [1024, 1920, 2560], quality: 90, filter: (f) => f.startsWith('hero-') },
-  // Demais fotos (Sobre, Galeria)
-  { dir: 'assets-src/photos', out: 'public/images', url: '/images', widths: [480, 800, 1200], quality: 74, filter: (f) => !f.startsWith('hero-') },
+  // Foto da seção Sobre
+  { dir: 'assets-src/photos', out: 'public/images', url: '/images', widths: [480, 800, 1200], quality: 78, filter: (f) => !f.startsWith('hero-') },
+  // Fotos reais do slider da Galeria -> /imagensslider/*.webp
+  { dir: 'assets-src/slider', out: 'public/imagensslider', url: '/imagensslider', widths: [320, 600], quality: 80, filter: () => true },
 ];
 
 const manifest = {};
