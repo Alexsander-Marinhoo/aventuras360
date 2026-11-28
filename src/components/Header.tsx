@@ -23,10 +23,10 @@ export function Header() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-8 sm:pt-4">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-8 sm:pt-4">
       <nav
         aria-label="Navegação principal"
-        className={`mx-auto flex max-w-[1480px] items-center justify-between gap-6 rounded-full border border-forest/15 py-2.5 pr-4 pl-7 backdrop-blur-md transition-all duration-500 sm:py-3 sm:pl-10 ${
+        className={`pointer-events-auto mx-auto flex max-w-[1480px] items-center justify-between gap-6 rounded-full border border-forest/15 py-2.5 pr-4 pl-7 backdrop-blur-md transition-all duration-500 sm:py-3 sm:pl-10 ${
           scrolled || open
             ? 'bg-white shadow-[0_14px_42px_-14px_rgba(30,48,28,0.38)]'
             : 'bg-white/96 shadow-[0_10px_34px_-14px_rgba(30,48,28,0.32)]'
@@ -90,8 +90,10 @@ export function Header() {
 
       <div
         id="menu-mobile"
-        className={`mx-auto mt-2 max-w-[1480px] origin-top overflow-hidden rounded-3xl bg-white/95 shadow-xl backdrop-blur-md transition-all duration-300 lg:hidden ${
-          open ? 'visible scale-y-100 opacity-100' : 'invisible scale-y-95 opacity-0'
+        className={`mx-auto max-w-[1480px] origin-top overflow-hidden rounded-3xl bg-white/95 shadow-xl backdrop-blur-md transition-all duration-300 lg:hidden ${
+          open
+            ? 'pointer-events-auto visible mt-2 max-h-96 scale-y-100 opacity-100'
+            : 'pointer-events-none invisible mt-0 max-h-0 scale-y-95 opacity-0'
         }`}
       >
         <ul className="flex flex-col p-3">
