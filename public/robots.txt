@@ -1,0 +1,7 @@
+# Robots.txt — Aventuras360°
+# Caso utilize outro domínio final, atualize a URL do Sitemap abaixo.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://aventuras360.com.br/sitemap.xml

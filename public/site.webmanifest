@@ -1,0 +1,24 @@
+{
+  "name": "Aventuras360° | Ecoturismo e Excursões saindo do Norte do Paraná",
+  "short_name": "Aventuras360°",
+  "description": "Excursões e expedições de ecoturismo com transporte seguro, guias especializados e roteiros inesquecíveis saindo de Londrina, Cambé, Rolândia, Arapongas, Maringá e região.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#2E472B",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "16x16 32x32 48x48",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
